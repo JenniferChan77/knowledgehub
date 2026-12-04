@@ -13,7 +13,8 @@
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose down",
     "db:psql": "docker compose exec db psql -U knowledge_hub -d knowledge_hub",
-    "migrate": "tsx --env-file=.env src/db/migrate.ts"
+    "migrate": "tsx --env-file=.env src/db/migrate.ts",
+    "db:seed": "tsx --env-file=.env src/db/seed.ts"
   },
   "keywords": [],
   "author": "",

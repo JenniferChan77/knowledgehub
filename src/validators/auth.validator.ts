@@ -1,4 +1,5 @@
 import { ValidationError, type ErrorDetail } from '../errors/AppError.js';
+import { requireObject } from './common.validator.js';
 
 export interface RegisterInput {
   email: string;
@@ -17,10 +18,6 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // ---- Type guards: each returns true only if the value is valid, and tells TypeScript its type ----
 
-function isObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 function isEmail(value: unknown): value is string {
   return typeof value === 'string' && value.length <= 254 && EMAIL_PATTERN.test(value.trim());
 }
@@ -36,13 +33,6 @@ function isValidName(value: unknown): value is string {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.length > 0;
-}
-
-function requireObject(body: unknown): Record<string, unknown> {
-  if (!isObject(body)) {
-    throw new ValidationError([{ field: 'body', message: 'must be a JSON object' }]);
-  }
-  return body;
 }
 
 // ---- Parsers: unknown in, typed and cleaned data out (or a ValidationError) ----
